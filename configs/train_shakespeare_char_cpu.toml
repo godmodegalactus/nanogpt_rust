@@ -1,0 +1,49 @@
+# Fast CPU-friendly miniature character-level Shakespeare config.
+# Mirrors nanoGPT README CPU run with explicit examples of all configurable sizes.
+
+out_dir = "out-shakespeare-char-cpu"
+eval_interval = 100
+eval_iters = 20
+log_interval = 10
+always_save_checkpoint = false
+
+dataset = "shakespeare_char"
+gradient_accumulation_steps = 1
+batch_size = 12
+block_size = 64
+
+# --- Core Model Dimensions ---
+n_layer = 4
+n_head = 4
+n_embd = 128
+dropout = 0.0
+bias = false
+
+# --- Optional Configurable Matrix & Layer Dimensions ---
+# Uncomment any of the lines below (or pass --key=value on the CLI) to customize architecture sizes:
+#
+# input_embd_dim = 64          # Separate token/pos embedding size (adds embd_in_proj: 64 -> n_embd)
+# output_size = 65             # Custom lm_head output dimension (defaults to vocab_size)
+# tie_weights = true           # Tie wte.weight and lm_head.weight (auto when shapes match)
+#
+# n_kv_head = 2                # Key/Value head count (MHA: n_head, GQA: divisor of n_head, MQA: 1)
+# head_dim = 32                # Base per-head dimension (defaults to n_embd / n_head)
+# qk_head_dim = 32             # Per-head Q & K dimension (W_Q: [n_head*qk_head_dim, n_embd], W_K: [n_kv_head*qk_head_dim, n_embd])
+# v_head_dim = 32              # Per-head V dimension (W_V: [n_kv_head*v_head_dim, n_embd], c_proj: [n_embd, n_head*v_head_dim])
+#
+# mlp_hidden_dims = [512]      # MLP hidden layers; default is [4 * n_embd]. Supports multi-layer e.g. [512, 256]
+
+# --- Optimizer & LR Schedule ---
+learning_rate = 1e-3
+max_iters = 500
+lr_decay_iters = 500
+min_lr = 1e-4
+warmup_iters = 50
+beta1 = 0.9
+beta2 = 0.99
+weight_decay = 1e-1
+grad_clip = 1.0
+decay_lr = true
+
+seed = 1337
+device = "cpu"

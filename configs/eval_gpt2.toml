@@ -1,0 +1,6 @@
+# Evaluate a checkpoint (mirrors nanoGPT/config/eval_gpt2.py)
+
+batch_size = 8
+eval_iters = 500
+eval_only = true
+init_from = "resume"
